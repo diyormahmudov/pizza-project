@@ -1,0 +1,235 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #0b141a;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  overflow: hidden;
+
+  /* WOW EFFECT */
+  animation: navbarEnter 1.1s ease-out forwards;
+  box-shadow: 0 0 25px rgba(0, 255, 213, 0.35),
+              0 0 60px rgba(0, 255, 213, 0.15);
+}
+
+/* ===== NAVBAR ENTER ===== */
+@keyframes navbarEnter {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+    box-shadow: none;
+  }
+  60% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ===== GLOW MOVE ===== */
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 255, 213, 0.35),
+    transparent
+  );
+  animation: glowMove 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes glowMove {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* ===== LEFT SIDE ===== */
+.leftSide {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  height: 55px;
+  width: 55px;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: logoPop 1.3s ease-out forwards;
+  box-shadow: 0 0 15px rgba(0, 255, 213, 0.8);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.logo:hover {
+  transform: rotate(10deg) scale(1.15);
+  box-shadow: 0 0 30px rgba(0, 255, 213, 1);
+}
+
+@keyframes logoPop {
+  0% {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* ===== BURGER BUTTON ===== */
+.menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none;
+  z-index: 1001;
+}
+
+.menu-btn svg {
+  font-size: 28px;
+  color: #ffffff;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 213, 0.9));
+  transition: transform 0.4s ease;
+}
+
+.menu-btn:hover svg {
+  transform: rotate(90deg) scale(1.3);
+}
+
+/* ===== RIGHT SIDE ===== */
+.riteSide {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+/* ===== LINKS ===== */
+.riteSide a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  position: relative;
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* Animate links */
+  opacity: 0;
+  animation: linkFade 0.6s ease forwards;
+}
+
+.riteSide a:nth-child(1) { animation-delay: 0.35s; }
+.riteSide a:nth-child(2) { animation-delay: 0.5s; }
+.riteSide a:nth-child(3) { animation-delay: 0.65s; }
+.riteSide a:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes linkFade {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== LINK UNDERLINE ===== */
+.riteSide a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -6px;
+  background: #00ffd5;
+  transition: width 0.35s ease;
+}
+
+.riteSide a:hover {
+  color: #00ffd5;
+}
+
+.riteSide a:hover::after {
+  width: 100%;
+}
+
+/* ACTIVE */
+.riteSide a.active {
+  color: #00ffd5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 25px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .riteSide {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .riteSide.open {
+    max-height: 500px;
+    padding: 20px 0;
+  }
+
+  .riteSide a {
+    justify-content: center;
+    padding: 15px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    height: auto;
+    padding: 15px;
+    flex-direction: column;
+  }
+}

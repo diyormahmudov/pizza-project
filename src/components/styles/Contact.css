@@ -1,0 +1,120 @@
+.contact-container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 40px 20px;
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.contact-header h1 {
+  font-size: 3rem;
+  color: #ff5722;
+  margin-bottom: 10px;
+}
+
+.contact-header p {
+  color: #292727;
+  font-size: 1.1rem;
+}
+
+/* CONTENT */
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* INFO */
+.contact-info {
+  background: #1f2a36;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.contact-info h2 {
+  color: #ff5722;
+  margin-bottom: 25px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+  color: #ccc;
+}
+
+.info-item svg {
+  color: #00ffd5;
+  font-size: 20px;
+}
+
+/* FORM */
+.contact-form {
+  background: #1f2a36;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.contact-form h2 {
+  color: #ff5722;
+  margin-bottom: 25px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #0b141a;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #777;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #ff5722;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff5722, #ff784e);
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(255,87,34,0.5);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-header h1 {
+    font-size: 2.2rem;
+  }
+}
